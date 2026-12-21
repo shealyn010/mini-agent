@@ -1,0 +1,17 @@
+[project]
+name = "mini-agent"
+version = "0.1.0"
+description = "A minimal agent runtime built from scratch (no agent frameworks)"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.40",
+    "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: 调用真实模型 API（需要环境变量中的 API Key）"]
